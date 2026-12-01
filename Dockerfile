@@ -1,4 +1,4 @@
-FROM node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 AS build
+FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -6,14 +6,18 @@ COPY tsconfig.json vitest.config.ts ./
 COPY src ./src
 COPY tests ./tests
 COPY scripts ./scripts
+COPY schemas ./schemas
+# The CLI's dashboard imports the shared UI shell and its fonts from hosting/.
+COPY hosting/src/ui ./hosting/src/ui
 RUN npm run build
 
-FROM node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32
+FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 COPY --from=build /app/dist/src ./dist/src
+COPY --from=build /app/dist/hosting ./dist/hosting
 COPY examples ./examples
 COPY schemas ./schemas
 ENTRYPOINT ["node", "/app/dist/src/cli.js"]

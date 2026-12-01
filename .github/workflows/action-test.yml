@@ -30,6 +30,8 @@ jobs:
         uses: ./action
         with:
           command: npx -y @modelcontextprotocol/server-everything
+          # Test this branch's CLI (linked above), not the published package.
+          package-version: none
           security: true
           fail-on-regression: false
           set-status: false

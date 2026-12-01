@@ -62,9 +62,14 @@ jobs:
         run: npm run smoke
 
       # Before anything is published: the npm major the action installs by default must be the
-      # major of the release about to be cut, so its tag can follow it afterwards.
+      # major of the release about to be cut, so its tag can follow it afterwards. The release type
+      # comes from semantic-release's own commit analyzer, so keep this version the same as the
+      # semantic-release steps below.
       - name: Check the action's default npm major
-        run: node scripts/action-major.mjs check-next
+        run: |
+          set -euo pipefail
+          npm install --prefix "${RUNNER_TEMP}/semantic-release" --no-audit --no-fund semantic-release@25.0.5
+          SEMANTIC_RELEASE_DIR="${RUNNER_TEMP}/semantic-release" node scripts/action-major.mjs check-next
 
       - name: Verify npm auth
         id: npm-auth
@@ -238,7 +243,7 @@ jobs:
   # an older action tag. A separate job, so a refusal here never skips the rest of the release.
   action-tag:
     needs: release
-    if: needs.release.outputs.published == 'true'
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -255,12 +260,14 @@ jobs:
         run: |
           set -euo pipefail
           version="$(npm view @kryptosai/mcp-observatory version)"
-          major_tag="$(node scripts/action-major.mjs check-published "${version}")"
-          if git rev-parse "v${version}" >/dev/null 2>&1; then
-            git tag -f "${major_tag}" "v${version}"
+          if git rev-parse --verify --quiet "refs/tags/v${version}" >/dev/null; then
+            ref="v${version}"
           else
-            git tag -f "${major_tag}" HEAD
+            ref="$(git rev-parse HEAD)"
           fi
+          # Checks action.yml at the commit the tag will point to, not at HEAD.
+          major_tag="$(node scripts/action-major.mjs check-published "${version}" "${ref}")"
+          git tag -f "${major_tag}" "${ref}^{commit}"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/${major_tag}"
 
   homebrew-formula:

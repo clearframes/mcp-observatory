@@ -1,3 +1,3 @@
 export function actionDefaultMajor(actionYaml: string): number | null;
-export function isBreaking(message: string): boolean;
-export function nextMajor(currentVersion: string, messages: string[]): number;
+export function analyzerConfig(releaserc: Record<string, unknown>): Record<string, unknown>;
+export function nextMajor(currentVersion: string, releaseType: string | null): number;

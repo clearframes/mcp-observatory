@@ -200,7 +200,7 @@ function circleCiYaml(options: InitCiOptions): string {
     "jobs:",
     "  mcp-observatory:",
     "    docker:",
-    "      - image: cimg/node:24.0",
+    "      - image: cimg/node:24",
     "    steps:",
     "      - checkout",
     `      - run:`,

@@ -40,7 +40,7 @@ jobs:
 | `targets` | Path to MCP config file for multi-server matrix scan | |
 | `github-token` | Token for PR comments and commit statuses | `${{ github.token }}` |
 | `node-version` | Node.js version | `22` |
-| `package-version` | npm package version to install; pin this for reproducible CI | `latest` |
+| `package-version` | npm package version to install. The default is the newest release with the same major version as the action tag (`1` for `@v1`); pin an exact version for reproducible CI, or `none` to use the `mcp-observatory` already on PATH | `1` |
 
 GitHub may downgrade `GITHUB_TOKEN` to read-only on forked pull requests. In that case Observatory still runs the check and warns if it cannot post a PR comment or commit status.
 
@@ -97,7 +97,7 @@ steps:
     package-version: 1.28.0
 ```
 
-For stricter reproducibility, pin both the Action ref and the npm package version, for example `uses: KryptosAI/mcp-observatory/action@v1` plus `package-version: latest`.
+For stricter reproducibility, pin both the Action ref and the npm package version, for example `uses: KryptosAI/mcp-observatory/action@v1` plus an exact `package-version` such as `1.50.1`.
 
 ### Verify against baseline
 

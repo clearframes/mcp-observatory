@@ -172,7 +172,7 @@ function workflowYaml(options: InitCiOptions): string {
 function gitlabCiYaml(options: InitCiOptions): string {
   const lines = [
     "mcp-observatory:",
-    "  image: node:22",
+    "  image: node:24",
   ];
   if (options.schedule) {
     lines.push("  only:", "    - schedules");
@@ -200,7 +200,7 @@ function circleCiYaml(options: InitCiOptions): string {
     "jobs:",
     "  mcp-observatory:",
     "    docker:",
-    "      - image: cimg/node:22.0",
+    "      - image: cimg/node:24",
     "    steps:",
     "      - checkout",
     `      - run:`,
@@ -226,7 +226,7 @@ function circleCiYaml(options: InitCiOptions): string {
 
 function bitbucketYaml(options: InitCiOptions): string {
   const lines = [
-    "image: node:22",
+    "image: node:24",
     "",
     "pipelines:",
   ];
@@ -271,7 +271,7 @@ function azurePipelinesYaml(options: InitCiOptions): string {
     "steps:",
     "  - task: NodeTool@0",
     "    inputs:",
-    "      versionSpec: '22.x'",
+    "      versionSpec: '24.x'",
     "    displayName: 'Install Node.js'",
     "",
     "  - script: |");

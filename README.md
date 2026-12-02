@@ -374,7 +374,7 @@ Runs the same `test` scan on merge requests and on `main`, publishing the SARIF 
 ```yaml
 # .gitlab-ci.yml
 mcp-observatory:
-  image: node:22
+  image: node:24
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == 'main'

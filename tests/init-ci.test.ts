@@ -317,6 +317,18 @@ describe("init-ci", () => {
     expect(workflowText).toContain("npx @kryptosai/mcp-observatory test npx -y @example/mcp-server");
   });
 
+  // cimg/node:24 tracks the newest 24.x; a minor tag such as cimg/node:24.0 never gets patches.
+  it.each([
+    ["gitlab-ci", ".gitlab-ci.yml", "image: node:24\n"],
+    ["circleci", "config.yml", "image: cimg/node:24\n"],
+    ["bitbucket-pipelines", "bitbucket-pipelines.yml", "image: node:24\n"],
+    ["azure-pipelines", "azure-pipelines.yml", "versionSpec: '24.x'\n"],
+  ] as const)("generates %s config on the newest Node.js 24", async (ciProvider, file, expected) => {
+    const workflow = path.join(await tempDir(), file);
+    await initCi({ command: "npx -y @example/mcp-server", workflow, ciProvider });
+    expect(await readFile(workflow, "utf8")).toContain(expected);
+  });
+
   it("rejects an invalid --ci-provider value and lists the valid options", async () => {
     await expect(initCi({ command: "npx -y server", ciProvider: "jenkins" as never })).rejects.toThrow(
       'Invalid --ci-provider "jenkins". Valid options: github-actions, gitlab-ci, circleci, bitbucket-pipelines, azure-pipelines.',

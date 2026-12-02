@@ -81,9 +81,12 @@ runs:
   using: "composite"
   steps:
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
+        # The action installs the CLI globally and caches nothing, as with v4. Without this,
+        # setup-node v5+ would start caching the caller's npm cache when their package.json names npm.
+        package-manager-cache: false
 
     - name: Install MCP Observatory
       shell: bash
@@ -204,7 +207,7 @@ runs:
 
     - name: Upload SARIF
       if: inputs.upload-sarif == 'true' && steps.run.outputs.sarif_path != ''
-      uses: github/codeql-action/upload-sarif@v4
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       with:
         sarif_file: ${{ steps.run.outputs.sarif_path }}
 

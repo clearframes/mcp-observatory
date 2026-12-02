@@ -674,7 +674,7 @@ describe("CLI entrypoint", () => {
     const action = fs.readFileSync(path.resolve("action/action.yml"), "utf8");
     expect(action).toContain("upload-sarif:");
     expect(action).toContain("sarif-path:");
-    expect(action).toContain("github/codeql-action/upload-sarif@v4");
+    expect(action).toMatch(/github\/codeql-action\/upload-sarif@[0-9a-f]{40} # v4\./);
     expect(action).toContain("if: inputs.upload-sarif == 'true'");
     expect(action).toContain("Skipping SARIF for multi-server matrix scan");
   });

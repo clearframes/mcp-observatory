@@ -24,7 +24,10 @@ updates:
       runtime-dependencies:
         dependency-type: "production"
   - package-ecosystem: "github-actions"
-    directory: "/"
+    # "/action" is the composite action that users run; its pins need updates too.
+    directories:
+      - "/"
+      - "/action"
     schedule:
       interval: "weekly"
     groups:

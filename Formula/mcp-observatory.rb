@@ -1,8 +1,8 @@
 class McpObservatory < Formula
   desc "CI-native security gate for MCP servers"
   homepage "https://github.com/KryptosAI/mcp-observatory"
-  url "https://registry.npmjs.org/@kryptosai/mcp-observatory/-/mcp-observatory-1.50.1.tgz"
-  sha256 "dada43093993f10ea59e1820db1bb2cd5239b42490f1fdefc91062749e15cf1d"
+  url "https://registry.npmjs.org/@kryptosai/mcp-observatory/-/mcp-observatory-1.51.0.tgz"
+  sha256 "50df4a79150ad575d2e68020818a856592094c0177a025a47e2096504bc65419"
   license "MIT"
 
   depends_on "node"

@@ -13,6 +13,15 @@ function formatTier(tier: TrustTier): string {
   return tier.charAt(0).toUpperCase() + tier.slice(1);
 }
 
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 export interface BadgeOptions {
   label?: string;
   score: number;
@@ -29,9 +38,11 @@ export function generateBadgeSvg(options: BadgeOptions): string {
   const labelWidth = label.length * 7 + 10;
   const valueWidth = value.length * 7 + 10;
   const totalWidth = labelWidth + valueWidth;
+  const labelText = escapeXml(label);
+  const valueText = escapeXml(value);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${label}: ${value}">
-  <title>${label}: ${value}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${labelText}: ${valueText}">
+  <title>${labelText}: ${valueText}</title>
   <linearGradient id="s" x2="0" y2="100%">
     <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
     <stop offset="1" stop-opacity=".1"/>
@@ -43,10 +54,10 @@ export function generateBadgeSvg(options: BadgeOptions): string {
     <rect width="${totalWidth}" height="20" fill="url(#s)"/>
   </g>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
-    <text aria-hidden="true" x="${labelWidth * 5}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)">${label}</text>
-    <text x="${labelWidth * 5}" y="140" transform="scale(.1)">${label}</text>
-    <text aria-hidden="true" x="${(labelWidth + valueWidth / 2) * 10}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)">${value}</text>
-    <text x="${(labelWidth + valueWidth / 2) * 10}" y="140" transform="scale(.1)">${value}</text>
+    <text aria-hidden="true" x="${labelWidth * 5}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)">${labelText}</text>
+    <text x="${labelWidth * 5}" y="140" transform="scale(.1)">${labelText}</text>
+    <text aria-hidden="true" x="${(labelWidth + valueWidth / 2) * 10}" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)">${valueText}</text>
+    <text x="${(labelWidth + valueWidth / 2) * 10}" y="140" transform="scale(.1)">${valueText}</text>
   </g>
 </svg>`;
 }

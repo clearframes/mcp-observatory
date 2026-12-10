@@ -39,4 +39,25 @@ describe("generateBadgeSvg", () => {
     expect(svg).toContain("<title>");
     expect(svg).toContain("observatory: Platinum");
   });
+  it("escapes XML special characters in the label", () => {
+    const svg = generateBadgeSvg({ score: 90, grade: "A", label: `R&D <Tools> "x" 'y'` });
+    const escaped = "R&amp;D &lt;Tools&gt; &quot;x&quot; &apos;y&apos;";
+    expect(svg).toContain(`aria-label="${escaped}: Platinum"`);
+    expect(svg).toContain(`<title>${escaped}: Platinum</title>`);
+    expect(svg.split(`>${escaped}</text>`)).toHaveLength(3);
+    expect(svg).not.toContain("R&D");
+    expect(svg).not.toContain("<Tools>");
+  });
+
+  it("does not let a label inject markup or end the attribute early", () => {
+    const svg = generateBadgeSvg({ score: 90, grade: "A", label: `x" onload="alert(1)"><script>` });
+    expect(svg).not.toContain("<script>");
+    expect(svg).not.toContain('onload="alert(1)"');
+  });
+
+  it("sizes the badge from the unescaped label", () => {
+    const width = (label: string) => Number(/width="(\d+)"/.exec(generateBadgeSvg({ score: 90, grade: "A", label }))?.[1]);
+    expect(width("a&b")).toBe(width("a-b"));
+    expect(width("a<b")).toBe(width("a-b"));
+  });
 });

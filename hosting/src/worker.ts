@@ -1846,6 +1846,17 @@ function intQueryParam(url: URL, name: string, fallback: number): number {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
+// Escape text interpolated into SVG markup. Server names come from the index and
+// may contain &, < or ", which would otherwise make the hosted badge malformed.
+function escapeSvgText(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 function safetyBadgeSvg(score: number, grade: HealthGrade, serverName: string): string {
   const label = "MCP Safety";
   const value = `${score}/100`;
@@ -1853,9 +1864,10 @@ function safetyBadgeSvg(score: number, grade: HealthGrade, serverName: string): 
   const labelWidth = label.length * 7 + 10;
   const valueWidth = value.length * 7 + 10;
   const totalWidth = labelWidth + valueWidth;
+  const title = escapeSvgText(`${serverName}: ${label} ${value}`);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${label}: ${value}">
-  <title>${serverName}: ${label} ${value}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${title}">
+  <title>${title}</title>
   <linearGradient id="s" x2="0" y2="100%">
     <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
     <stop offset="1" stop-opacity=".1"/>

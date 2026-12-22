@@ -190,8 +190,8 @@
     "ajv": "8.20.0",
     "eslint": "^10.8.0",
     "globals": "^17.8.0",
-    "simple-icons": "16.38.1",
-    "tsx": "4.23.15",
+    "simple-icons": "16.41.0",
+    "tsx": "4.23.16",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.65.0",
     "vitest": "4.1.12"
